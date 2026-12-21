@@ -1,19 +1,53 @@
 <!DOCTYPE html>
 <html lang="ms">
 <head>
-  <meta charset="UTF-8">
-  <title>Semak Clash Jadual</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Semak Clash Jadual FYP — DTK POLIPD</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <h1>Semak Clash Jadual FYP</h1>
-  <p>Pilih subjek repeat &amp; subjek semester baru:</p>
+  <main class="container">
+    <header class="header">
+      <p class="badge">Politeknik Port Dickson • Program DTK</p>
+      <h1>Semak Clash Jadual FYP</h1>
+      <p class="subtitle">
+        Pilih subjek <strong>repeat</strong> &amp; subjek <strong>semester baru</strong> (rujukan jadual DTK3B dan senarai kursus Sesi II 2026/2027) untuk semak pertindihan hari/slot serta prasyarat.
+      </p>
+    </header>
 
-  <div id="senarai-subjek"></div>
+    <section class="grid">
+      <div class="card">
+        <h2>1. Subjek Repeat / Sangkut</h2>
+        <div id="repeatList" class="course-list"></div>
+      </div>
 
-  <button onclick="semakClash()">Semak Jadual</button>
+      <div class="card">
+        <h2>2. Subjek Semester Baru</h2>
+        <div class="filter-row">
+          <label for="semFilter">Tapis Semester:</label>
+          <select id="semFilter">
+            <option value="all">Semua (Sem 1–5)</option>
+            <option value="1">Semester 1</option>
+            <option value="2">Semester 2</option>
+            <option value="3">Semester 3</option>
+            <option value="4">Semester 4</option>
+            <option value="5">Semester 5</option>
+          </select>
+        </div>
+        <div id="newList" class="course-list"></div>
+      </div>
+    </section>
 
-  <div id="keputusan"></div>
+    <section class="actions">
+      <button id="checkBtn" type="button" class="btn-primary">Semak Jadual</button>
+      <button id="clearBtn" type="button" class="btn-secondary">Kosongkan Pilihan</button>
+    </section>
+
+    <section id="resultBox" class="result-box" aria-live="polite">
+      <p class="muted">Pilih sekurang-kurangnya dua subjek, kemudian tekan <strong>Semak Jadual</strong>.</p>
+    </section>
+  </main>
 
   <script src="app.js"></script>
 </body>
