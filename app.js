@@ -169,22 +169,3 @@ clearBtn.addEventListener("click", () => {
 });
 
 renderLists();
-
-  for (let i = 0; i < dipilih.length; i++) {
-    for (let j = i + 1; j < dipilih.length; j++) {
-      const a = dipilih[i];
-      const b = dipilih[j];
-
-      // Syarat clash: hari sama DAN masa bertindih
-      if (a.hari === b.hari && a.mula < b.tamat && b.mula < a.tamat) {
-        senaraiClash.push(`${a.nama} clash dengan ${b.nama} (${a.hari})`);
-      }
-    }
-  }
-
-  if (senaraiClash.length > 0) {
-    output.innerHTML = `<div class="clash"><b>Ada Clash:</b><br>${senaraiClash.join("<br>")}</div>`;
-  } else {
-    output.innerHTML = `<div class="ok">Jadual OK, tiada clash!</div>`;
-  }
-}
